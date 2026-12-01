@@ -35,10 +35,10 @@
             <p class="project-meta"><span class="status active">In progress</span><span>Fall 2026–Present</span></p>
             <p class="project-lede">In our senior capstone, we use motorized mirrors and photodetector feedback to investigate automated precision optical alignment.</p>
           </div>
-          <figure class="figure-slot" data-placeholder="CAP-01">
-  <div class="figure-surface" aria-hidden="true"><span class="figure-mark"></span></div>
-  <figcaption>Optical setup or controller PCB photo pending</figcaption>
-</figure>
+          <figure class="figure-slot">
+            <img src="../assets/images/capstone/optical-setup.png" width="1536" height="1024" alt="Rendering of a laser beam reflecting off two motorized mirrors on an optical breadboard">
+            <figcaption>Concept rendering of the capstone optical alignment setup.</figcaption>
+          </figure>
         </div>
       </div>
     </header>
@@ -53,10 +53,10 @@
         <h2>Motor controller and firmware</h2>
         <p>I designed a six-channel stepper motor controller around an STM32G0-series microcontroller. The design combines TI DRV8428 stepper drivers, dedicated hardware step counting, and an I2C interface.</p>
         <p>I developed embedded motor-control firmware and worked on host-to-controller commands for precise positioning. Hardware step counting lets the controller track issued motion steps independently of the host’s command timing.</p>
-        <figure class="figure-slot" data-placeholder="CAP-02">
-  <div class="figure-surface" aria-hidden="true"><span class="figure-mark"></span></div>
-  <figcaption>Approved system architecture diagram pending</figcaption>
-</figure>
+        <figure class="figure-slot">
+          <img src="../assets/images/capstone/system-architecture.png" width="1400" height="1000" loading="lazy" alt="The host sends I²C motion commands to an STM32G031, which controls six DRV8428 stepper drivers. The drivers move the mirror assembly, and the photodetector returns measured optical power to the host.">
+          <figcaption>The six driver channels share STEP and microstepping signals. Each channel has separate direction and enable signals.</figcaption>
+        </figure>
       </section>
       <section class="detail-section">
         <h2>Feedback and dark-start acquisition</h2>

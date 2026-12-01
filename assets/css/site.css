@@ -319,27 +319,17 @@ a:hover { color: var(--teal-hover); }
 .featured-card h3 a:hover, .architecture-card h3 a:hover { text-decoration: underline; }
 .featured-card-copy > p:not(.project-meta) { margin-top: .38rem; color: var(--muted); line-height: 1.42; }
 
-.featured-card-figure {
-  display: grid;
-  align-content: center;
-  min-height: 9.4rem;
-  overflow-wrap: normal;
-  padding: .85rem .48rem;
+.featured-card-image {
+  align-self: center;
+  width: 100%;
   border: 1px solid var(--line);
   border-radius: .48rem;
-  background: var(--raised) url("../figure-traces.svg") center / 100% 100% no-repeat;
-  color: var(--muted);
-  text-align: center;
 }
 
-.featured-card-figure figcaption {
-  padding: .35rem .15rem;
-  background: var(--raised);
-  font-size: .875rem;
-  line-height: 1.45;
-  letter-spacing: .09em;
-  font-weight: 670;
-  text-transform: uppercase;
+.featured-card-image-portrait {
+  justify-self: center;
+  width: auto;
+  max-height: 12rem;
 }
 
 .featured-card .featured-card-tags {
@@ -502,6 +492,7 @@ a:hover { color: var(--teal-hover); }
 .detail-heading .project-meta { margin-top: .85rem; }
 .project-lede { max-width: 42rem; margin-top: .85rem; color: var(--muted); font-size: 1.12rem; }
 .detail-heading .figure-surface { aspect-ratio: 16 / 9; }
+.detail-heading .board-figure { justify-self: center; width: min(100%, 22rem); }
 
 .detail-body { max-width: 52rem; padding-block: clamp(1.85rem, 5vw, 3.7rem); }
 .detail-section + .detail-section { margin-top: 1.65rem; padding-top: 1.65rem; border-top: 1px solid var(--line); }
@@ -542,7 +533,6 @@ a:hover { color: var(--teal-hover); }
   .featured-card { grid-row: auto; grid-template-rows: auto auto auto; }
   .featured-card-takeaways:empty { display: none; }
   .featured-card-main { grid-template-columns: minmax(0, 1fr) minmax(7.15rem, 30%); }
-  .featured-card-figure { min-height: 8.5rem; }
 }
 
 @media (max-width: 45rem) {
@@ -569,5 +559,4 @@ a:hover { color: var(--teal-hover); }
 
 @media (max-width: 21rem) {
   .featured-card-main { grid-template-columns: minmax(0, 1fr); }
-  .featured-card-figure { min-height: 6rem; }
 }

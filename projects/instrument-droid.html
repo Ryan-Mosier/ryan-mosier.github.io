@@ -35,10 +35,10 @@
             <p class="project-meta"><span class="status active">In development</span><span>Fall 2026</span></p>
             <p class="project-lede">I designed a standalone four-layer instrument PCB to characterize power sources by measuring their response to controlled loads.</p>
           </div>
-          <figure class="figure-slot" data-placeholder="B4-01">
-  <div class="figure-surface" aria-hidden="true"><span class="figure-mark"></span></div>
-  <figcaption>Altium 3D board render pending</figcaption>
-</figure>
+          <figure class="figure-slot board-figure">
+            <img src="../assets/images/instrument-droid/board-render.png" width="513" height="757" alt="Altium 3D render of the Instrument Droid PCB with its ports, terminals and buttons">
+            <figcaption>Altium 3D render of the populated four-layer Instrument Droid design.</figcaption>
+          </figure>
         </div>
       </div>
     </header>
@@ -58,10 +58,10 @@
         <h2>Load control, measurement and layout</h2>
         <p>I designed the standalone instrument around its own microcontroller. The load concept uses a DAC, op-amp, and MOSFET current sink, with ADC-based voltage and current measurement. The design also includes FSUSB42 USB data switching, TMUX1204-family analog multiplexing, and PCA9306 I2C level shifting.</p>
         <p>The four-layer layout brings load-current paths and low-level measurement circuitry onto one board. The design has to accommodate both current return paths and sensitive analog signals.</p>
-        <figure class="figure-slot" data-placeholder="B4-02">
-  <div class="figure-surface" aria-hidden="true"><span class="figure-mark"></span></div>
-  <figcaption>Verified schematic, block diagram or PCB stackup pending</figcaption>
-</figure>
+        <figure class="figure-slot">
+          <img src="../assets/images/instrument-droid/board-layout.png" width="778" height="898" loading="lazy" alt="Altium board layout with red and blue traces, component footprints and the DUT IN terminals near the lower edge">
+          <figcaption>Instrument Droid PCB layout. The DUT IN terminals are at the lower left.</figcaption>
+        </figure>
       </section>
       <section class="detail-section">
         <h2>Current state and planned validation</h2>
