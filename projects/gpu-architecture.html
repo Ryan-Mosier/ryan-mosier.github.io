@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simulation study of six warp split factors across nine Rodinia benchmarks, with Python tooling for execution and memory metrics.">
+  <meta name="theme-color" content="#11191d">
+  <title>GPU Warp-Splitting Performance Study | Ryan Mosier</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="../index.html"><span aria-hidden="true">RM</span> Ryan Mosier</a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../projects/index.html">Projects</a></li>
+          <li><a href="../assets/documents/resume.pdf" download>Resume</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="detail-intro">
+      <div class="wrap">
+        <a class="back-link" href="index.html">All projects</a>
+        <div class="detail-heading">
+          <div>
+            <p class="eyebrow">Computer architecture &amp; digital hardware</p>
+            <h1>GPU Warp-Splitting Performance Study</h1>
+            <p class="project-meta"><span class="status">Course project</span><span>Spring 2026</span></p>
+            <p class="project-lede">We used simulation to study how GPU warp splitting affects execution and memory behavior across nine Rodinia benchmarks.</p>
+          </div>
+          <figure class="figure-slot">
+            <img src="../assets/images/gpu-architecture/warp-divergence.png" width="1400" height="1000" alt="Serial scheduling waits for path A to resume before issuing path B. Interleaving lets ready path B issue during the stall.">
+            <figcaption>Illustrative schedule showing how a ready split can issue while another split waits on memory.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap detail-body">
+      <section class="detail-section">
+        <h2>Research question</h2>
+        <p>How does changing the warp split factor affect instruction throughput, active threads, and memory behavior? Smaller groups can change how work is issued and how memory requests arrive, so the same configuration may behave differently across workloads.</p>
+        <figure class="figure-slot">
+          <img src="../assets/images/gpu-architecture/warp-split-scheduler.png" width="1400" height="1000" loading="lazy" alt="A warp split table tracks program counters and readiness. The scheduler uses reconvergence and scoreboard information to select one ready split per warp at a time.">
+          <figcaption>Conceptual scheduler design showing how the warp split table, reconvergence logic, and scoreboard inform which split issues next.</figcaption>
+        </figure>
+
+      </section>
+      <section class="detail-section">
+        <h2>Benchmark methodology</h2>
+        <p>We evaluated split factors of 1, 2, 4, 8, 16, and 32 across nine Rodinia GPU benchmarks. I built Python tooling to parse the simulation logs and compare execution and memory metrics across the configurations.</p>
+
+      </section>
+      <section class="detail-section">
+        <h2>Metrics and interpretation</h2>
+        <ul class="detail-list">
+          <li><strong>Execution:</strong> normalized IPC and active threads per warp.</li>
+          <li><strong>Caches:</strong> L1 and L2 hit rates.</li>
+          <li><strong>Memory:</strong> DRAM utilization and efficiency, row-buffer locality, bank-level parallelism, and memory latency.</li>
+        </ul>
+        <p>We looked at execution and memory metrics together to see whether changes in IPC coincided with shifts in active threads, cache behavior, or DRAM access.</p>
+
+      </section>
+      <section class="detail-section">
+        <h2>Findings</h2>
+        <p>In Accel-Sim with a modeled RTX 2060 Super, we observed a peak speedup of 1.04&times; on Rodinia Needleman&ndash;Wunsch at split limits of 8, 16, and 32. The geometric mean reached 1.0061&times; at 16 splits and held at that level at 32.</p>
+        <p>We found that gains varied by workload. The atomic microbenchmarks showed little improvement, and we identified added L1 cache pressure as a trade-off.</p>
+        <figure class="figure-slot">
+          <img src="../assets/images/gpu-architecture/warp-subdivision-results.png" width="1400" height="1000" loading="lazy" alt="Geometric-mean simulated speedup over the unsplit baseline was 0.25%, 0.39%, 0.59%, 0.61%, and 0.61% at maximum split counts of 2, 4, 8, 16, and 32. The peak individual speedup was 1.04 times on Rodinia Needleman-Wunsch.">
+          <figcaption>Accel-Sim results for the modeled RTX 2060 Super, using the unsplit configuration as the baseline. The bars show the geometric mean across the evaluated workloads.</figcaption>
+        </figure>
+
+      </section>
+      <section class="detail-section">
+        <h2>Resources</h2>
+
+        <p><cite>Hardware Implementation of Dynamic Warp Subdivision for Improved GPU Divergence Performance</cite>, pp. 6&ndash;7.</p>
+        <p><a class="button button-outline" href="../assets/documents/reports/gpu-architecture.pdf" download>Download GPU report (PDF)</a></p>
+        <p class="resource-note" data-placeholder="GPU-03">Presentation and approved analysis scripts pending.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-name">Ryan Mosier</p>
+        <p>University of Colorado Boulder</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="mailto:ryan.mosier@colorado.edu">ryan.mosier@colorado.edu</a></li>
+        <li><a href="https://github.com/Ryan-Mosier">GitHub</a></li>
+        <li><a href="../assets/documents/resume.pdf" download>Resume</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

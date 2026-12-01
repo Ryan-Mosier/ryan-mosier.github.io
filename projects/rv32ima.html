@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A SystemVerilog RISC-V core exploring two-wide out-of-order execution, with datapath and cache components implemented.">
+  <meta name="theme-color" content="#11191d">
+  <title>RV32IMA Processor | Ryan Mosier</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="../index.html"><span aria-hidden="true">RM</span> Ryan Mosier</a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../projects/index.html">Projects</a></li>
+          <li><a href="../assets/documents/resume.pdf" download>Resume</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="detail-intro">
+      <div class="wrap">
+        <a class="back-link" href="index.html">All projects</a>
+        <div class="detail-heading">
+          <div>
+            <p class="eyebrow">Computer architecture &amp; digital hardware</p>
+            <h1>RV32IMA Processor</h1>
+            <p class="project-meta"><span class="status active">Ongoing personal project</span><span>Summer 2026–Present</span></p>
+            <p class="project-lede">I am building an RV32IMA processor in SystemVerilog targeting two-wide out-of-order execution.</p>
+          </div>
+          <figure class="figure-slot" data-placeholder="RV-01">
+  <div class="figure-surface" aria-hidden="true"><span class="figure-mark"></span></div>
+  <figcaption>Processor block diagram pending</figcaption>
+</figure>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap detail-body">
+      <section class="detail-section">
+        <h2>Implemented datapath and cache</h2>
+        <p>I implemented and verified core datapath and cache components. Those modules form the foundation for exploring instruction-level parallelism in a RISC-V implementation.</p>
+
+      </section>
+      <section class="detail-section">
+        <h2>Out-of-order design</h2>
+        <p>I’m developing R10K-style register renaming, free-list management, and reorder-buffer infrastructure. Renaming maps architectural register names to physical registers so independent instructions can overlap. The free list tracks available physical registers, and the reorder buffer provides the structure for retiring instructions in program order.</p>
+        <p>I chose a two-wide out-of-order design to explore dependency handling and instruction retirement across concurrent instructions.</p>
+
+      </section>
+      <section class="detail-section">
+        <h2>Current state</h2>
+        <p data-placeholder="RV-02">I have verified core datapath and cache components and am still developing the renaming and retirement logic. Module-level results and integration evidence are pending.</p>
+
+      </section>
+      <section class="detail-section">
+        <h2>Resources</h2>
+
+        <p class="resource-note" data-placeholder="RV-03">Public source or approved implementation excerpts pending.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-name">Ryan Mosier</p>
+        <p>University of Colorado Boulder</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="mailto:ryan.mosier@colorado.edu">ryan.mosier@colorado.edu</a></li>
+        <li><a href="https://github.com/Ryan-Mosier">GitHub</a></li>
+        <li><a href="../assets/documents/resume.pdf" download>Resume</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

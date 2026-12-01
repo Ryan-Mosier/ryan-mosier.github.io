@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Kintex-7 accelerator design with parallel BF16 arithmetic, FP32 accumulation and an AXI interface to external DDR3.">
+  <meta name="theme-color" content="#11191d">
+  <title>FPGA Neural-Network Inference Accelerator | Ryan Mosier</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="../index.html"><span aria-hidden="true">RM</span> Ryan Mosier</a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../projects/index.html">Projects</a></li>
+          <li><a href="../assets/documents/resume.pdf" download>Resume</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="detail-intro">
+      <div class="wrap">
+        <a class="back-link" href="index.html">All projects</a>
+        <div class="detail-heading">
+          <div>
+            <p class="eyebrow">Computer architecture &amp; digital hardware</p>
+            <h1>FPGA Neural-Network Inference Accelerator</h1>
+            <p class="project-meta"><span class="status">Course project</span><span>Spring 2026</span></p>
+            <p class="project-lede">I designed a SystemVerilog neural-network inference accelerator for a Kintex-7 FPGA with parallel BF16 arithmetic and external DDR3 access.</p>
+          </div>
+          <figure class="figure-slot">
+            <img src="../assets/images/fpga-accelerator/system-overview.png" width="1400" height="1000" alt="External DDR3 connects through an AXI memory interface to sixteen BF16 multipliers with FP32 accumulation and valid-ready flow control on a Kintex-7 FPGA.">
+            <figcaption>Conceptual system overview showing how external DDR3 connects to the FPGA compute engine through AXI.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap detail-body">
+      <section class="detail-section">
+        <h2>Arithmetic datapath</h2>
+        <p>I designed a datapath with 16 parallel BF16 multipliers, FP32 accumulation, and a 512-bit-per-cycle operand path.</p>
+        <figure class="figure-slot">
+          <img src="../assets/images/fpga-accelerator/inference-datapath.png" width="1400" height="1000" loading="lazy" alt="The 512-bit operand path feeds sixteen parallel BF16 multipliers, then FP32 accumulation produces the output. Valid-ready control spans the stages.">
+          <figcaption>Logical inference datapath with pipelined flow control. The blocks show data flow rather than clock-by-clock timing.</figcaption>
+        </figure>
+        <p>Parallel multipliers allow multiple products to be calculated together. The wider accumulator retains more precision as those products are summed.</p>
+        <figure class="figure-slot">
+          <img src="../assets/images/fpga-accelerator/parallel-arithmetic.png" width="1400" height="1000" loading="lazy" alt="Sixteen BF16 multiplier units feed FP32 accumulation from a 512-bit-per-cycle operand path.">
+          <figcaption>Logical grouping of the sixteen multiplier units and FP32 accumulation. Physical placement and reduction topology are omitted.</figcaption>
+        </figure>
+
+      </section>
+      <section class="detail-section">
+        <h2>Pipelining and memory access</h2>
+        <p>I used pipelined valid/ready control so stages can transfer data when each side is ready and propagate backpressure when a downstream stage stalls. The accelerator accesses external DDR3 through AXI.</p>
+        <p>Feeding the parallel arithmetic units depends on getting operands to the datapath consistently. The wide operand path addresses internal bandwidth, while the external memory interface governs how operands and results move between the accelerator and DDR3.</p>
+
+      </section>
+      <section class="detail-section">
+        <h2>Design and verification status</h2>
+        <p>I tested the dot-product engine in RTL simulation, and it passed the tests I ran. I documented Vivado resource utilization and estimated power for the Genesys 2 design. My simulation tests covered the dot-product engine only.</p>
+        <p>I designed the controller to wait for each memory response before continuing, which limits throughput. I estimated layer runtimes.</p>
+
+      </section>
+      <section class="detail-section">
+        <h2>Resources</h2>
+
+        <p><cite>Neural Network on FPGA</cite>, sections IV&ndash;VII.</p>
+        <p><a class="button button-outline" href="../assets/documents/reports/fpga-accelerator.pdf" download>Download FPGA report (PDF)</a></p>
+        <p class="resource-note" data-placeholder="FPGA-03">Approved source link pending.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-name">Ryan Mosier</p>
+        <p>University of Colorado Boulder</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="mailto:ryan.mosier@colorado.edu">ryan.mosier@colorado.edu</a></li>
+        <li><a href="https://github.com/Ryan-Mosier">GitHub</a></li>
+        <li><a href="../assets/documents/resume.pdf" download>Resume</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

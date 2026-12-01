@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Engineering projects in embedded control, printed circuit board design, processor architecture and FPGA acceleration.">
+  <meta name="theme-color" content="#11191d">
+  <title>Projects | Ryan Mosier</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="../index.html"><span aria-hidden="true">RM</span> Ryan Mosier</a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../projects/index.html" aria-current="page">Projects</a></li>
+          <li><a href="../assets/documents/resume.pdf" download>Resume</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <div class="page-intro">
+        <h1>Projects</h1>
+        <p>Explore my work in embedded control, mixed-signal instrumentation, and computer architecture.</p>
+        <nav class="category-nav" aria-label="Project categories">
+          <ul><li><a href="#embedded">Embedded systems &amp; control</a></li><li><a href="#pcb">PCB design &amp; instrumentation</a></li><li><a href="#architecture">Computer architecture &amp; digital hardware</a></li></ul>
+        </nav>
+      </div>
+      <section class="section section-rule" id="embedded" aria-labelledby="embedded-title">
+        <div class="section-heading"><h2 id="embedded-title">Embedded systems &amp; control</h2></div>
+        <div class="card-grid compact-grid">
+          <article class="project-card">
+
+  <div class="card-body">
+    <p class="project-meta"><span class="status active">In progress</span><span>Fall 2026–Present</span></p>
+    <h3><a href="capstone.html">Automated Optical Alignment System</a></h3>
+    <p>We are developing an optical alignment system using motor control and photodetector feedback. I designed the six-channel STM32 controller.</p>
+
+    <ul class="tags" aria-label="Technologies"><li>STM32</li><li>Stepper control</li><li>Optical feedback</li></ul>
+  </div>
+</article>
+        </div>
+      </section>
+      <section class="section section-rule" id="pcb" aria-labelledby="pcb-title">
+        <div class="section-heading"><h2 id="pcb-title">PCB design &amp; instrumentation</h2></div>
+        <div class="card-grid compact-grid">
+          <article class="project-card">
+
+  <div class="card-body">
+    <p class="project-meta"><span class="status active">In development</span><span>Fall 2026</span></p>
+    <h3><a href="instrument-droid.html">Four-Layer Instrument Droid</a></h3>
+    <p>I designed a mixed-signal board for automated power-source testing with USB-C Power Delivery, power-path protection, and data acquisition.</p>
+
+    <ul class="tags" aria-label="Technologies"><li>Altium Designer</li><li>USB-C PD</li><li>Data acquisition</li></ul>
+  </div>
+</article>
+          <article class="project-card">
+
+  <div class="card-body">
+    <p class="project-meta"><span class="status complete">Completed</span><span>Fall 2026</span></p>
+    <h3><a href="golden-arduino.html">Golden Arduino</a></h3>
+    <p>I built an Arduino-compatible PCB and compared its switching noise, rail behavior, and near-field pickup with a commercial board.</p>
+
+    <ul class="tags" aria-label="Technologies"><li>PCB design</li><li>Power integrity</li><li>Bench testing</li></ul>
+    <p class="card-result">
+      <span><strong>75% lower peak near-field pickup</strong><br>I measured 51.5 mV of falling-edge pickup versus 206.1 mV on a commercial Arduino in the three-output switching test.</span>
+    </p>
+  </div>
+</article>
+        </div>
+      </section>
+      <section class="section section-rule" id="architecture" aria-labelledby="architecture-title">
+        <div class="section-heading"><h2 id="architecture-title">Computer architecture &amp; digital hardware</h2></div>
+        <div class="card-grid compact-grid">
+          <article class="project-card">
+
+  <div class="card-body">
+    <p class="project-meta"><span class="status active">Ongoing personal project</span><span>Summer 2026–Present</span></p>
+    <h3><a href="rv32ima.html">RV32IMA Processor</a></h3>
+    <p>I implemented the datapath and cache components for a SystemVerilog RISC-V core targeting two-wide out-of-order execution.</p>
+
+    <ul class="tags" aria-label="Technologies"><li>SystemVerilog</li><li>RISC-V</li><li>Out-of-order execution</li></ul>
+  </div>
+</article>
+          <article class="project-card">
+
+  <div class="card-body">
+    <p class="project-meta"><span class="status complete">Completed course project</span><span>Spring 2026</span></p>
+    <h3><a href="fpga-accelerator.html">FPGA Neural-Network Inference Accelerator</a></h3>
+    <p>I designed a Kintex-7 accelerator with parallel BF16 arithmetic, FP32 accumulation, and AXI access to external DDR3.</p>
+
+    <ul class="tags" aria-label="Technologies"><li>Kintex-7</li><li>BF16</li><li>AXI</li></ul>
+    <p class="card-result">
+      <span><strong>Dot-product engine passed simulation</strong><br>I used 16 parallel BF16 multipliers and FP32 accumulation in the dense-layer design.</span>
+    </p>
+  </div>
+</article>
+          <article class="project-card">
+
+  <div class="card-body">
+    <p class="project-meta"><span class="status complete">Completed course project</span><span>Spring 2026</span></p>
+    <h3><a href="gpu-architecture.html">GPU Warp-Splitting Performance Study</a></h3>
+    <p>We simulated six warp split factors across nine Rodinia benchmarks. I built the Python tooling for execution and memory analysis.</p>
+
+    <ul class="tags" aria-label="Technologies"><li>GPU simulation</li><li>Rodinia</li><li>Python</li></ul>
+    <p class="card-result">
+      <span><strong>1.04&times; peak simulated speedup</strong><br>We saw the largest gain on Rodinia Needleman&ndash;Wunsch. The geometric mean leveled off at 1.0061&times;.</span>
+    </p>
+  </div>
+</article>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-name">Ryan Mosier</p>
+        <p>University of Colorado Boulder</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="mailto:ryan.mosier@colorado.edu">ryan.mosier@colorado.edu</a></li>
+        <li><a href="https://github.com/Ryan-Mosier">GitHub</a></li>
+        <li><a href="../assets/documents/resume.pdf" download>Resume</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

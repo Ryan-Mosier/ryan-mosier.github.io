@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Embedded motor control and photodetector feedback for precision optical alignment, from a six-channel STM32 controller to initial signal acquisition.">
+  <meta name="theme-color" content="#11191d">
+  <title>Automated Optical Alignment System | Ryan Mosier</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="../index.html"><span aria-hidden="true">RM</span> Ryan Mosier</a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../projects/index.html">Projects</a></li>
+          <li><a href="../assets/documents/resume.pdf" download>Resume</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="detail-intro">
+      <div class="wrap">
+        <a class="back-link" href="index.html">All projects</a>
+        <div class="detail-heading">
+          <div>
+            <p class="eyebrow">Embedded systems &amp; control</p>
+            <h1>Automated Optical Alignment System</h1>
+            <p class="project-meta"><span class="status active">In progress</span><span>Fall 2026–Present</span></p>
+            <p class="project-lede">In our senior capstone, we use motorized mirrors and photodetector feedback to investigate automated precision optical alignment.</p>
+          </div>
+          <figure class="figure-slot" data-placeholder="CAP-01">
+  <div class="figure-surface" aria-hidden="true"><span class="figure-mark"></span></div>
+  <figcaption>Optical setup or controller PCB photo pending</figcaption>
+</figure>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap detail-body">
+      <section class="detail-section">
+        <h2>System context</h2>
+        <p>We have worked with motorized precision mirror mounts, a photodetector, and laser-driver electronics. Moving a mirror changes the light reaching the detector. The embedded controller and host software use that feedback to explore adjustments to the optical path.</p>
+
+      </section>
+      <section class="detail-section">
+        <h2>Motor controller and firmware</h2>
+        <p>I designed a six-channel stepper motor controller around an STM32G0-series microcontroller. The design combines TI DRV8428 stepper drivers, dedicated hardware step counting, and an I2C interface.</p>
+        <p>I developed embedded motor-control firmware and worked on host-to-controller commands for precise positioning. Hardware step counting lets the controller track issued motion steps independently of the host’s command timing.</p>
+        <figure class="figure-slot" data-placeholder="CAP-02">
+  <div class="figure-surface" aria-hidden="true"><span class="figure-mark"></span></div>
+  <figcaption>Approved system architecture diagram pending</figcaption>
+</figure>
+      </section>
+      <section class="detail-section">
+        <h2>Feedback and dark-start acquisition</h2>
+        <p>I prototyped a feedback approach using photodetector measurements and gradient-based motor adjustments. With detectable light at the sensor, small adjustments can help identify a direction that improves the signal.</p>
+        <p data-placeholder="CAP-03">Our feedback approach is at the proof-of-concept stage. We are still investigating dark-start acquisition. We need to find detectable light from an initially unaligned state before we can switch to closed-loop optimization.</p>
+
+      </section>
+      <section class="detail-section">
+        <h2>Resources</h2>
+
+        <p class="resource-note" data-placeholder="CAP-04">An approved capstone presentation, report or firmware link may be added after team and sponsor review.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-name">Ryan Mosier</p>
+        <p>University of Colorado Boulder</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="mailto:ryan.mosier@colorado.edu">ryan.mosier@colorado.edu</a></li>
+        <li><a href="https://github.com/Ryan-Mosier">GitHub</a></li>
+        <li><a href="../assets/documents/resume.pdf" download>Resume</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

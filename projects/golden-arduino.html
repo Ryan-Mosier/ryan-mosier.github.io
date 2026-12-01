@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A custom Arduino-compatible PCB tested against a commercial board to characterize switching noise, rail behavior and near-field pickup.">
+  <meta name="theme-color" content="#11191d">
+  <title>Golden Arduino | Ryan Mosier</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="../index.html"><span aria-hidden="true">RM</span> Ryan Mosier</a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../projects/index.html">Projects</a></li>
+          <li><a href="../assets/documents/resume.pdf" download>Resume</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="detail-intro">
+      <div class="wrap">
+        <a class="back-link" href="index.html">All projects</a>
+        <div class="detail-heading">
+          <div>
+            <p class="eyebrow">PCB design &amp; instrumentation</p>
+            <h1>Golden Arduino</h1>
+            <p class="project-meta"><span class="status complete">Completed</span><span>Fall 2026</span></p>
+            <p class="project-lede">An Arduino Uno R3-compatible PCB that I designed, assembled and compared with a commercial board on the bench.</p>
+          </div>
+          <figure class="figure-slot" data-placeholder="B3-01">
+  <div class="figure-surface" aria-hidden="true"><span class="figure-mark"></span></div>
+  <figcaption>Assembled PCB photo pending</figcaption>
+</figure>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap detail-body">
+      <section class="detail-section">
+        <h2>Board design and bring-up</h2>
+        <p>I designed the board in Altium around short return paths, a near-continuous ground plane, local decoupling, and Arduino-compatible header positions. After assembly, I loaded the bootloader through ICSP and demonstrated USB sketch upload and operation.</p>
+        <p>During bring-up, I corrected reversed UART RX/TX connections with jumper wires. I also investigated anomalous CH340G regulation and corrected a reversed USB TVS diode that prevented enumeration.</p>
+        <figure class="figure-slot" data-placeholder="B3-02">
+  <div class="figure-surface" aria-hidden="true"><span class="figure-mark"></span></div>
+  <figcaption>Board 3 schematic and layout figures pending</figcaption>
+</figure>
+      </section>
+      <section class="detail-section">
+        <h2>Comparative measurements</h2>
+        <p>I used matched test firmware, a noise-test shield, and a Keysight oscilloscope to compare I/O switching, rail noise, transient load behavior, and near-field pickup. I also measured startup current on the custom board.</p>
+        <div class="measurements">
+          <table>
+            <caption>Selected measurements from the Board 3 final report</caption>
+            <thead><tr><th scope="col">Three-output switching test</th><th scope="col">Commercial board</th><th scope="col">Board 3</th><th scope="col">Reduction</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Maximum falling-edge near-field peak pickup</th><td>206.1 mV</td><td>51.5 mV</td><td>75%</td></tr>
+              <tr><th scope="row">Board-level 5 V falling-edge excursion</th><td>77.8 mV</td><td>42.0 mV</td><td>46%</td></tr>
+              <tr><th scope="row">Board-level 5 V rising-edge excursion</th><td>43.2 mV</td><td>30.0 mV</td><td>30.6%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>I measured approximately 136 mA of peak startup current on Board 3 using a 3.3 Ω series resistor.</p>
+        <p data-placeholder="B3-03" class="resource-note">Annotated oscilloscope captures pending.</p>
+
+      </section>
+      <section class="detail-section">
+        <h2>What the comparison showed</h2>
+        <p>I measured 75% lower peak falling-edge near-field pickup in the three-output switching test. I also saw worse results in some quiet-pin and transient measurements, and the board fell short of some original improvement targets.</p>
+        <p>I found that long header routes and interruptions in the ground plane complicated return paths. A four-layer revision would give me more routing flexibility around the fixed headers and help preserve uninterrupted return paths.</p>
+
+      </section>
+      <section class="detail-section">
+        <h2>Resources</h2>
+        <p><cite>Board 3: A Golden Arduino PCB — Final Report, Fall 2026, pp. 2, 6–8.</cite></p>
+        <p><a class="button button-outline" href="../assets/documents/reports/golden-arduino.pdf" download>Download Golden Arduino report (PDF)</a></p>
+        <!-- B3-04: The linked PDF contains schematic and PCB layout placeholders on page 2. -->
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-name">Ryan Mosier</p>
+        <p>University of Colorado Boulder</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="mailto:ryan.mosier@colorado.edu">ryan.mosier@colorado.edu</a></li>
+        <li><a href="https://github.com/Ryan-Mosier">GitHub</a></li>
+        <li><a href="../assets/documents/resume.pdf" download>Resume</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

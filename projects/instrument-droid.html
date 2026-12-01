@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A mixed-signal board for automated power-source characterization, with USB-C Power Delivery, power-path protection and data acquisition.">
+  <meta name="theme-color" content="#11191d">
+  <title>Four-Layer Instrument Droid | Ryan Mosier</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="../index.html"><span aria-hidden="true">RM</span> Ryan Mosier</a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../projects/index.html">Projects</a></li>
+          <li><a href="../assets/documents/resume.pdf" download>Resume</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="detail-intro">
+      <div class="wrap">
+        <a class="back-link" href="index.html">All projects</a>
+        <div class="detail-heading">
+          <div>
+            <p class="eyebrow">PCB design &amp; instrumentation</p>
+            <h1>Four-Layer Instrument Droid</h1>
+            <p class="project-meta"><span class="status active">In development</span><span>Fall 2026</span></p>
+            <p class="project-lede">I designed a standalone four-layer instrument PCB to characterize power sources by measuring their response to controlled loads.</p>
+          </div>
+          <figure class="figure-slot" data-placeholder="B4-01">
+  <div class="figure-surface" aria-hidden="true"><span class="figure-mark"></span></div>
+  <figcaption>Altium 3D board render pending</figcaption>
+</figure>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap detail-body">
+      <section class="detail-section">
+        <h2>Measurement principle</h2>
+        <p>With a programmable load, the instrument is intended to step through current setpoints and measure the corresponding terminal voltages and load currents. The change in terminal voltage relative to the change in current provides an estimate of effective output (Thevenin) resistance over the tested range.</p>
+
+      </section>
+      <section class="detail-section">
+        <h2>Power paths and protection</h2>
+        <p>I designed the board in Altium Designer to combine digital control, analog measurements and power management. The design uses an STUSB4500 for USB-C Power Delivery and TPS2121 power multiplexers for source selection. TPS259470 eFuse protection, transient-voltage protection, and load switching are part of the design.</p>
+
+      </section>
+      <section class="detail-section">
+        <h2>Load control, measurement and layout</h2>
+        <p>I designed the standalone instrument around its own microcontroller. The load concept uses a DAC, op-amp, and MOSFET current sink, with ADC-based voltage and current measurement. The design also includes FSUSB42 USB data switching, TMUX1204-family analog multiplexing, and PCA9306 I2C level shifting.</p>
+        <p>The four-layer layout brings load-current paths and low-level measurement circuitry onto one board. The design has to accommodate both current return paths and sensitive analog signals.</p>
+        <figure class="figure-slot" data-placeholder="B4-02">
+  <div class="figure-surface" aria-hidden="true"><span class="figure-mark"></span></div>
+  <figcaption>Verified schematic, block diagram or PCB stackup pending</figcaption>
+</figure>
+      </section>
+      <section class="detail-section">
+        <h2>Current state and planned validation</h2>
+        <p data-placeholder="B4-03">I am at the design and integration stage, with fabrication, assembly, and bring-up status pending confirmation. I plan to check source selection, protection behavior, and load regulation, and compare voltage and current readings against reference instruments.</p>
+
+      </section>
+      <section class="detail-section">
+        <h2>Resources</h2>
+
+        <p class="resource-note" data-placeholder="B4-04">Final design report pending.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-name">Ryan Mosier</p>
+        <p>University of Colorado Boulder</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="mailto:ryan.mosier@colorado.edu">ryan.mosier@colorado.edu</a></li>
+        <li><a href="https://github.com/Ryan-Mosier">GitHub</a></li>
+        <li><a href="../assets/documents/resume.pdf" download>Resume</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

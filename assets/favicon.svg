@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Ryan Mosier</title>
+  <rect x="3" y="3" width="58" height="58" rx="9" fill="#11191d" stroke="#25d0cb" stroke-width="3"/>
+  <path d="M12 44V20h9a6 6 0 0 1 0 12h-9m9 0 7 12m8 0V20l8 11 8-11v24" fill="none" stroke="#f5f7f8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
