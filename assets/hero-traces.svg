@@ -1,10 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 350" fill="none">
   <g stroke="#74969b" stroke-width="1">
-    <path d="M137 55h84l55-55m44 40h-39l-54 57h-23l-67 72m183-47H210l-76 80m186-42h-88L100 296H63l-25 26H10m310-113h-62l-76 79H96l-57 60m281-98h-61l-48 49h-77l-48 50"/>
+    <path d="M137 55 H221 L270 6
+             M320 40 H281 L224 97 H204 L132 169
+             M320 122 H210 L130 202
+             M320 160 H232 L96 296 H64 L38 322 H10
+             M320 209 H248 L169 288 H136 L84 340
+             M320 250 H259 L210 299 H145 L111 333"/>
   </g>
   <g stroke="#25d0cb" stroke-width="1.6" fill="#101b1f">
     <circle cx="137" cy="55" r="4"/>
-    <circle cx="258" cy="209" r="4"/>
+    <circle cx="270" cy="6" r="4"/>
+    <circle cx="132" cy="169" r="4"/>
+    <circle cx="130" cy="202" r="4"/>
     <circle cx="10" cy="322" r="4"/>
+    <circle cx="248" cy="209" r="4"/>
+    <circle cx="84" cy="340" r="4"/>
+    <circle cx="111" cy="333" r="4"/>
   </g>
 </svg>
